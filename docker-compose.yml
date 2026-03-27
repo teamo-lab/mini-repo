@@ -1,12 +1,14 @@
 services:
   app:
-    build: .
+    build:
+      context: .
     ports:
       - "8080:8080"
     environment:
+      PORT: "8080"
       datafile: /app/data
-    env_file:
-      - .env
+      APP_NAME: mini-repo
+      APP_ENV: development
+      APP_DEBUG: true
     volumes:
-      - ./.env:/app/.env:ro
       - ./data:/app/data
